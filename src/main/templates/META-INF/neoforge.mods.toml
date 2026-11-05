@@ -4,10 +4,20 @@ license="GPL-3.0"
 
 [[mods]]
 modId="manyrandomcompats"
-version="1.0.0"
+version="1.1.0"
 displayName="Many Random Compats"
-authors=""
-description='''Compatibilidades entre mods. Cada compatibilidad se activa solo si sus mods están instalados. Incluye: Easy Emerald Tools + Advanced Netherite (paxels) y DragonLoot + Advanced Netherite (armaduras y herramientas Dragon por tier).'''
+authors="TecKillA"
+logoFile="logo.png"
+description='''§6§lMany Random Compats§r
+§7 Adds compatibilities between mods that may not make any sense.§r
+
+§a§lAdded Compatibilities:§r
+§6» Easy Emerald Tools + Advanced Netherite§r
+§7  Upgradeable Netherite Paxels with each tier of Advanced Netherite, with it's respective perks.§r
+§5» DragonLoot + Advanced Netherite§r
+§7  Upgradeable Armors, Tools and Dragon Weapons per tier (Iron, Gold, Emerald and Diamond).§r
+§b» The Aether + Advanced Netherite§r
+§7  Netherite Gloves with extra perks per tier: +1 to +4 Armor Toughness.§r'''
 
 [[dependencies.manyrandomcompats]]
     modId="neoforge"
@@ -42,5 +52,12 @@ description='''Compatibilidades entre mods. Cada compatibilidad se activa solo s
     modId="advancednetherite"
     type="optional"
     versionRange="[2.3.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="aether"
+    type="optional"
+    versionRange="[1.5.10,)"
     ordering="AFTER"
     side="BOTH"

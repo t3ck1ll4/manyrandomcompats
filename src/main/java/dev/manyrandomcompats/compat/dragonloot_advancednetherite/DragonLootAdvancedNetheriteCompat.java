@@ -1,8 +1,8 @@
 package dev.manyrandomcompats.compat.dragonloot_advancednetherite;
 
-import com.autovw.advancednetherite.core.ModItems;
 import com.autovw.advancednetherite.core.util.ModToolTiers;
 import dev.manyrandomcompats.ManyRandomCompats;
+import dev.manyrandomcompats.compat.AdvancedNetheriteInit;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -38,21 +38,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class DragonLootAdvancedNetheriteCompat {
     private DragonLootAdvancedNetheriteCompat() {}
 
-    /**
-     * Fuerza la inicialización estática de ModItems de Advanced Netherite en el orden correcto.
-     *
-     * Advanced Netherite 2.3.1 tiene una dependencia circular de inicialización estática entre
-     * ModToolTiers <-> ModItems (y ModArmorMaterials <-> ModItems). Si ModToolTiers se inicializa
-     * PRIMERO, ModItems intenta construir sus herramientas y lee un Tier (ModToolTiers) que todavía
-     * es null, lanzando ExceptionInInitializerError en DiggerItem.createAttributes ("getAttackDamageBonus()
-     * porque p_330688_ es null").
-     *
-     * Al leer primero un campo estático de ModItems (el lingote, que se declara antes que las
-     * herramientas), ModItems se inicializa en el orden seguro (lingotes -> armaduras -> herramientas),
-     * y con ello ModToolTiers y ModArmorMaterials quedan ya inicializados de forma válida antes de
-     * que este módulo los utilice.
-     */
-    private static final Item FORCE_ADVANCED_NETHERITE_INIT = ModItems.NETHERITE_IRON_INGOT;
+    // NOTA: NO inicializar aquí las clases de Advanced Netherite (ModItems/ModToolTiers).
+    // Hacerlo en el constructor del mod provoca "Registry is already frozen". La inicialización
+    // segura se hace en AdvancedNetheriteInit.ensure(), llamado desde los suppliers de registro.
 
     /** Un tier de Advanced Netherite: nombre, enum de AN, multiplicador de durabilidad de armadura y sus valores. */
     /** Daño extra de la espada Dragon por tier (iron, gold, emerald, diamond) sobre la espada Dragon normal. */
@@ -65,10 +53,10 @@ public final class DragonLootAdvancedNetheriteCompat {
         // entre ambas (ModToolTiers -> ModItems -> ModToolTiers), lo que provoca un NullPointerException en
         // DiggerItem.createAttributes (el Tier llega null). Con el Supplier, ModToolTiers solo se resuelve
         // cuando se registran los items (durante RegisterEvent), cuando ModItems ya está inicializado.
-        IRON("iron", () -> ModToolTiers.NETHERITE_IRON, 39, 2, 0, 0, 2, 1.0F),
-        GOLD("gold", () -> ModToolTiers.NETHERITE_GOLD, 41, 2, 2, 2, 2, 2.0F),
-        EMERALD("emerald", () -> ModToolTiers.NETHERITE_EMERALD, 43, 2, 2, 2, 2, 3.0F),
-        DIAMOND("diamond", () -> ModToolTiers.NETHERITE_DIAMOND, 47, 4, 2, 2, 4, 4.0F);
+        IRON("iron", () -> { AdvancedNetheriteInit.ensure(); return ModToolTiers.NETHERITE_IRON; }, 39, 2, 0, 0, 2, 1.0F),
+        GOLD("gold", () -> { AdvancedNetheriteInit.ensure(); return ModToolTiers.NETHERITE_GOLD; }, 41, 2, 2, 2, 2, 2.0F),
+        EMERALD("emerald", () -> { AdvancedNetheriteInit.ensure(); return ModToolTiers.NETHERITE_EMERALD; }, 43, 2, 2, 2, 2, 3.0F),
+        DIAMOND("diamond", () -> { AdvancedNetheriteInit.ensure(); return ModToolTiers.NETHERITE_DIAMOND; }, 47, 4, 2, 2, 4, 4.0F);
 
         public final String id;
         public final Supplier<ModToolTiers> tools;
@@ -107,6 +95,7 @@ public final class DragonLootAdvancedNetheriteCompat {
     }
 
     private static ArmorMaterial createMaterial(Tier tier) {
+        AdvancedNetheriteInit.ensure();
         EnumMap<ArmorItem.Type, Integer> defense = new EnumMap<>(ArmorItem.Type.class);
         defense.put(ArmorItem.Type.HELMET, ConfigInit.CONFIG.dragon_armor_protection_helmet + tier.helmet);
         defense.put(ArmorItem.Type.CHESTPLATE, ConfigInit.CONFIG.dragon_armor_protection_chest + tier.chest);
@@ -135,8 +124,11 @@ public final class DragonLootAdvancedNetheriteCompat {
 
     private static void registerArmor(Tier tier, ArmorItem.Type type, String piece) {
         DeferredItem<Item> item = ManyRandomCompats.ITEMS.register("netherite_" + tier.id + "_dragon_" + piece,
-                () -> new DragonAdvancedArmorItem(MATERIALS.get(tier), type,
-                        new Item.Properties().fireResistant().durability(type.getDurability(armorDurabilityMultiplier(tier)))));
+                () -> {
+                    AdvancedNetheriteInit.ensure();
+                    return new DragonAdvancedArmorItem(MATERIALS.get(tier), type,
+                            new Item.Properties().fireResistant().durability(type.getDurability(armorDurabilityMultiplier(tier))));
+                });
         ALL_ITEMS.add(item);
     }
 

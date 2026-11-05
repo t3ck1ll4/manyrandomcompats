@@ -1,6 +1,7 @@
 package dev.manyrandomcompats;
 
 import com.mojang.serialization.MapCodec;
+import dev.manyrandomcompats.compat.aether_advancednetherite.AetherAdvancedNetheriteCompat;
 import dev.manyrandomcompats.compat.dragonloot_advancednetherite.DragonLootAdvancedNetheriteCompat;
 import dev.manyrandomcompats.compat.easyemerald_advancednetherite.EasyEmeraldAdvancedNetheriteCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -35,10 +36,14 @@ public class ManyRandomCompats {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
+    // Item solo para el icono de la pestaña, imposible de obtener (ver TabIconItem).
+    public static final net.neoforged.neoforge.registries.DeferredItem<Item> TAB_ICON =
+            ITEMS.register("tab_icon", TabIconItem::new);
+
     public static final net.neoforged.neoforge.registries.DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB =
             CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.manyrandomcompats.main"))
-                    .icon(() -> new ItemStack(getItem("netherite_diamond_paxel", Items.NETHERITE_PICKAXE)))
+                    .icon(() -> new ItemStack(TAB_ICON.get()))
                     .displayItems((parameters, output) -> addCreativeItems(output))
                     .build());
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
@@ -52,6 +57,9 @@ public class ManyRandomCompats {
         if (isLoaded("dragonloot") && isLoaded("advancednetherite")) {
             DragonLootAdvancedNetheriteCompat.init(modEventBus);
         }
+        if (isLoaded("aether") && isLoaded("advancednetherite")) {
+            AetherAdvancedNetheriteCompat.init(modEventBus);
+        }
         // Aquí se añadirán los módulos futuros, por ejemplo:
         // if (isLoaded("otro_mod") && isLoaded("easy_emerald")) { OtroCompat.init(modEventBus); }
 
@@ -61,26 +69,29 @@ public class ManyRandomCompats {
     }
 
 
-    private static Item getItem(String path, Item fallback) {
-        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MODID, path));
-        return item == Items.AIR ? fallback : item;
-    }
-
     private static void addCreativeItems(CreativeModeTab.Output output) {
-        // Orden solicitado: cada tipo completo y, dentro de él, diamante, esmeralda, oro, hierro.
+        // Tiers de mayor a menor.
         String[] tiers = {"diamond", "emerald", "gold", "iron"};
+
+        // 1) Armaduras agrupadas por tier: casco, peto, pantalones, botas y guantes del mismo tier juntos.
         String[] armor = {"helmet", "chestplate", "leggings", "boots"};
-        for (String piece : armor) {
-            for (String tier : tiers) {
+        for (String tier : tiers) {
+            for (String piece : armor) {
                 acceptIfRegistered(output, "netherite_" + tier + "_dragon_" + piece);
             }
+            // Guantes del Aether (solo existen si está activa esa compatibilidad)
+            acceptIfRegistered(output, "netherite_" + tier + "_gloves");
         }
-        String[] tools = {"sword", "pickaxe", "axe", "hoe"};
+
+        // 2) Herramientas: cada tipo completo (diamond -> iron), en orden pico, hacha, pala, azada, espada.
+        String[] tools = {"pickaxe", "axe", "shovel", "hoe", "sword"};
         for (String tool : tools) {
             for (String tier : tiers) {
                 acceptIfRegistered(output, "netherite_" + tier + "_dragon_" + tool);
             }
         }
+
+        // 3) Paxels al final.
         for (String tier : tiers) {
             acceptIfRegistered(output, "netherite_" + tier + "_paxel");
         }
