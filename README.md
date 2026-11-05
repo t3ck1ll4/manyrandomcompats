@@ -14,9 +14,13 @@ It also adds compatibility between [Advanced Netherite](https://modrinth.com/mod
 
 ![Advanced Netherite x DragonLoot Armor](images/dragonloot_advancednetherite_armor.png)
 
-![Advanced Netherite x DragonLoot Tools](images/dragonloot_advancednetherite_items.png.png)
+![Advanced Netherite x DragonLoot Tools](images/dragonloot_advancednetherite_items.png)
 
-I'm currently working on compatibility with [Everything is Copper](https://modrinth.com/mod/everythingcopper) to add Copper Buckets that work with different fluids from other mods (such as the sugar rivers from Bumblezone), as well as Netherite-Diamond Gloves from [Deep Aether](https://modrinth.com/mod/deep-aether).
+It also has now compat between [Advanced Netherite](https://modrinth.com/mod/advanced-netherite) and the Netherite Gloves from the [Aether](https://modrinth.com/mod/aether)
+
+![Advanced Netherite x Aether](images/comparison_gloves_manyrandomcompats.png)
+
+I'm currently working on compatibility with [Everything is Copper](https://modrinth.com/mod/everythingcopper) to add Copper Buckets that work with different fluids from other mods (such as the sugar rivers from Bumblezone).
 
 So, stay tuned!
 
