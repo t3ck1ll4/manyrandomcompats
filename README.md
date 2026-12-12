@@ -24,6 +24,8 @@
 
 ![Accessories x Better End](https://media.forgecdn.net/attachments/description/1761822/description_ac0d809f-8f06-498e-bd35-412a2adebe7f.webp)
 
+## **Notice: You also need [Accessorify](https://modrinth.com/mod/accessorify) for all of this to work properly**
+
 I'm currently working to add a compat with [Everything Is Copper](https://modrinth.com/mod/everythingcopper) in order to add Copper Buckets, that will work with multiple types of fluids of different mods (like that sugar rivers from Bumblezone) AND bring compat between [Shield Expansion](https://modrinth.com/mod/shield-expansion) and [Advanced Netherite](https://modrinth.com/mod/advanced-netherite)
 
 So, stay tuned!
