@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "easy_emerald:copper_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:copper_pickaxe",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:copper_pickaxe",
+      "required": false
+    }
+  ]
+}

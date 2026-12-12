@@ -1,0 +1,22 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.manyrandomcompats.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AccessorifyGameplayUtilMixin",
+    "BicLordHatMixin",
+    "BicRabbitEarsMixin",
+    "BicMissionaryHatMixin",
+    "BicSombreroMixin",
+    "BicDeathTotemMixin",
+    "BicDemomanHatMixin",
+    "MowzieMaskTargetMixin",
+    "MowzieMaskUseMixin",
+    "MowzieMinionTradeMixin",
+    "InventoryArmorSlotMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

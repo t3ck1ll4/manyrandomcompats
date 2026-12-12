@@ -8,13 +8,19 @@ import com.autovw.advancednetherite.core.util.ModTooltips;
 import com.kwpugh.easy_emerald.init.TagInit;
 import com.kwpugh.easy_emerald.items.tools.ModPaxel;
 import java.util.List;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
 
 /**
  * Paxel de Easy Emerald Tools (ModPaxel) con un tier de Advanced Netherite.
@@ -37,6 +43,28 @@ public class AdvancedPaxelItem extends ModPaxel {
     @Override
     public Tier getTier() {
         return anTier != null ? anTier : super.getTier();
+    }
+
+    // Habilidades de hacha (AXE_DIG, AXE_STRIP, AXE_SCRAPE, AXE_WAX_OFF): es lo que consultan
+    // la tabla de cortar de Farmer's Delight y otros mods para saber si el item "es una hacha".
+    @Override
+    public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
+        return ItemAbilities.DEFAULT_AXE_ACTIONS.contains(ability) || super.canPerformAction(stack, ability);
+    }
+
+    // Pelar troncos, raspar oxidación y quitar cera: se delega en el hacha de netherita de vanilla
+    // (un AxeItem YA registrado; crear uno nuevo en tiempo de ejecución crashea con el registro congelado).
+    // Así cualquier mod que modifique AxeItem (p. ej. Friends & Foes) también funciona con el paxel.
+    // Si el hacha no hace nada, se sigue con la lógica normal del paxel (caminos, fogatas...).
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        // Bloques de Friends & Foes (lightning rod oxidado/encerado...): su código exige "instanceof AxeItem".
+        InteractionResult ff = FriendsAndFoesPaxelHook.use(context);
+        if (ff != InteractionResult.PASS) {
+            return ff;
+        }
+        InteractionResult result = ((AxeItem) Items.NETHERITE_AXE).useOn(context);
+        return result != InteractionResult.PASS ? result : super.useOn(context);
     }
 
     // Advanced Netherite define velocidad 1.0 en sus tiers y la multiplica según su config.

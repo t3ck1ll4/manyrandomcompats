@@ -4,6 +4,11 @@ import com.mojang.serialization.MapCodec;
 import dev.manyrandomcompats.compat.aether_advancednetherite.AetherAdvancedNetheriteCompat;
 import dev.manyrandomcompats.compat.dragonloot_advancednetherite.DragonLootAdvancedNetheriteCompat;
 import dev.manyrandomcompats.compat.easyemerald_advancednetherite.EasyEmeraldAdvancedNetheriteCompat;
+import dev.manyrandomcompats.compat.borninchaos_accessories.BornInChaosAccessoriesCompat;
+import dev.manyrandomcompats.compat.elytra_accessories.ElytraAccessoriesCompat;
+import dev.manyrandomcompats.compat.headgear.HeadgearRules;
+import dev.manyrandomcompats.compat.mowziesmobs_accessories.MowziesMobsAccessoriesCompat;
+import dev.manyrandomcompats.compat.quark_accessories.QuarkAccessoriesCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -59,6 +64,21 @@ public class ManyRandomCompats {
         }
         if (isLoaded("aether") && isLoaded("advancednetherite")) {
             AetherAdvancedNetheriteCompat.init(modEventBus);
+        }
+        if (isLoaded("accessories") && (isLoaded("betterend") || isLoaded("deeperdarker"))) {
+            ElytraAccessoriesCompat.init(modEventBus);
+        }
+        if (isLoaded("accessories") && isLoaded("born_in_chaos_v1")) {
+            BornInChaosAccessoriesCompat.init(modEventBus);
+        }
+        if (isLoaded("accessories")) {
+            HeadgearRules.register();
+        }
+        if (isLoaded("accessories") && isLoaded("mowziesmobs")) {
+            MowziesMobsAccessoriesCompat.init(modEventBus);
+        }
+        if (isLoaded("accessories") && isLoaded("quark")) {
+            QuarkAccessoriesCompat.init(modEventBus);
         }
         // Aquí se añadirán los módulos futuros, por ejemplo:
         // if (isLoaded("otro_mod") && isLoaded("easy_emerald")) { OtroCompat.init(modEventBus); }

@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "easy_emerald"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "easy_emeralds",
+  "key": {
+    "a": {
+      "tag": "manyrandomcompats:copper_axes"
+    },
+    "b": {
+      "tag": "manyrandomcompats:copper_shovels"
+    },
+    "c": {
+      "tag": "manyrandomcompats:copper_pickaxes"
+    },
+    "d": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "acb",
+    " d ",
+    " d "
+  ],
+  "result": {
+    "count": 1,
+    "id": "easy_emerald:copper_paxel"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "manyrandomcompats:netherite_iron_paxel",
+    "manyrandomcompats:netherite_gold_paxel",
+    "manyrandomcompats:netherite_emerald_paxel",
+    "manyrandomcompats:netherite_diamond_paxel",
+    "easy_emerald:emerald_paxel",
+    "easy_emerald:ruby_paxel",
+    "easy_emerald:obsidian_paxel",
+    "easy_emerald:amethyst_paxel",
+    "easy_emerald:copper_paxel",
+    "easy_emerald:wooden_paxel",
+    "easy_emerald:stone_paxel",
+    "easy_emerald:iron_paxel",
+    "easy_emerald:gold_paxel",
+    "easy_emerald:diamond_paxel",
+    "easy_emerald:netherite_paxel"
+  ]
+}

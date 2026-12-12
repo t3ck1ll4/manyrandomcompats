@@ -16,6 +16,66 @@
     {
       "id": "manyrandomcompats:netherite_diamond_dragon_axe",
       "required": false
+    },
+    {
+      "id": "manyrandomcompats:netherite_iron_paxel",
+      "required": false
+    },
+    {
+      "id": "manyrandomcompats:netherite_gold_paxel",
+      "required": false
+    },
+    {
+      "id": "manyrandomcompats:netherite_emerald_paxel",
+      "required": false
+    },
+    {
+      "id": "manyrandomcompats:netherite_diamond_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:emerald_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:ruby_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:obsidian_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:amethyst_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:copper_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:wooden_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:stone_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:iron_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:gold_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:diamond_paxel",
+      "required": false
+    },
+    {
+      "id": "easy_emerald:netherite_paxel",
+      "required": false
     }
   ]
 }

@@ -4,7 +4,7 @@ license="GPL-3.0"
 
 [[mods]]
 modId="manyrandomcompats"
-version="1.1.1"
+version="1.2.0"
 displayName="Many Random Compats"
 authors="TecKillA"
 logoFile="logo.png"
@@ -17,7 +17,13 @@ description='''§6§lMany Random Compats§r
 §5» DragonLoot + Advanced Netherite§r
 §7  Upgradeable Armors, Tools and Dragon Weapons per tier (Iron, Gold, Emerald and Diamond).§r
 §b» The Aether + Advanced Netherite§r
-§7  Netherite Gloves with extra perks per tier: +1 to +4 Armor Toughness.§r'''
+§7  Netherite Gloves with extra perks per tier: +1 to +4 Armor Toughness.§r
+§d» Accessories + Deeper and Darker / Better End§r
+§7  Soul Elytra and Better End elytras in the Cape slot, with their armor, flight and boost.§r
+§6» Accessories + Mowzie's Mobs§r
+§7  Umvuthana masks and Sol Visage in the Face slot, with their armor, effects and Umvuthana summoning.§r
+§6» Accessories + Quark§r
+§7  Forgotten Hat in the Hat slot, with its armor, luck and reach.§r'''
 
 [[dependencies.manyrandomcompats]]
     modId="neoforge"
@@ -61,3 +67,76 @@ description='''§6§lMany Random Compats§r
     versionRange="[1.5.10,)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="accessories"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="deeperdarker"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="betterend"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="bclib"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="mr_dungeons_andtaverns"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="accessorify"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="betterarcheology"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="born_in_chaos_v1"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="mowziesmobs"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.manyrandomcompats]]
+    modId="quark"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[mixins]]
+    config="manyrandomcompats.mixins.json"

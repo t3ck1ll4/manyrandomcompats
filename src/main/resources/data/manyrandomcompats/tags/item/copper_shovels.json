@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "easy_emerald:copper_shovel",
+      "required": false
+    },
+    {
+      "id": "minecraft:copper_shovel",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:copper_shovel",
+      "required": false
+    }
+  ]
+}
